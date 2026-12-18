@@ -3,6 +3,7 @@ services:
     image: mysql:8.0.36
     environment:
       - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_ROOT_HOST=%
       - MYSQL_DATABASE=vollmed_api
     volumes:
       - ./mysql-data:/var/lib/mysql
@@ -12,13 +13,15 @@ services:
       - "3306:3306"
     networks:
       - vollmed
-  
+
   api:
-    image: vollmed-api_api:latest   
+    image: vollmed-api_api:latest
     restart: unless-stopped
     environment:
-      SPRING_DATASOURCE_URL: jdbc:mysql://mysqldb:3306/vollmed_api?createDatabaseIfNotExist=true
-    depends_on: 
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysqldb:3306/vollmed_api?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+    depends_on:
       - mysqldb
     ports:
       - "8000:8080"
