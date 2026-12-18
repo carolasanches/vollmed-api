@@ -1,19 +1,9 @@
-#! /bin/bash
+#!/bin/bash
 
 docker load -i vollmed-api.tar
 
-mv docker-compose-prod.yaml docker-compose.yaml
+mv -f docker-compose-prod.yaml docker-compose.yaml
 
-container_ids=$(docker ps -q)
+docker compose down --remove-orphans
 
-if [ -z "$container_ids" ]; then
-  echo "Não há containers em execução"
-else
-  for container_id in $container_ids; do
-    echo "Parando container: $container_id"
-    docker stop $container_id
-  done
-  echo "Todos os containers em execução foram parados."
-  fi
-
-  docker compose up -d
+docker compose up -d
